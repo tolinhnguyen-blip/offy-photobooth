@@ -201,3 +201,44 @@ body.on-landing #ambient { display: none; }
 .tree-stage .shape-ast { right: 10%; bottom: 14%; }
 .tree-stage .shape-ring { left: 10%; bottom: 10%; }
 @media (max-width: 600px) { .topbar { gap: 10px; } .brand-logo { width: 24px; height: 24px; } .brand-name { font-size: 15px; } .tree-stage .shape { width: 44px; } .season-switch button { padding: 6px 10px; } }
+
+/* ---- season switch labels ---- */
+.lbl-short, .hint-mobile { display: none; }
+
+/* ---- design tabs: desktop shows every block, tabs hidden ---- */
+.panel-tabs { display: none; }
+
+@media (max-width: 900px) {
+  /* booth */
+  #screen-booth, #screen-studio { padding: 10px 12px 16px; }
+  .booth { gap: 10px; }
+  .booth-head .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .booth-head .seg::-webkit-scrollbar { display: none; }
+  .booth-controls .btn.big { order: -1; flex: 1 1 100%; }
+  .thumb { width: 60px; }
+
+  /* design screen: preview on top, tabbed tools below, no long page scroll */
+  .studio { gap: 8px; }
+  .preview-wrap { height: 46vh; height: 46dvh; min-height: 260px; padding: 8px; }
+  .hint-desktop { display: none; }
+  .hint-mobile { display: block; margin: 4px 0 0; font-size: 11.5px; }
+  .panel { padding: 0 12px 12px; height: calc(54vh - 130px); height: calc(54dvh - 130px); min-height: 220px; overflow-y: auto; overscroll-behavior: contain; }
+  .panel-tabs { display: flex; position: sticky; top: 0; z-index: 2; background: #fff; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 8px; border-bottom: 1px solid var(--b-line); }
+  .panel-tabs::-webkit-scrollbar { display: none; }
+  .panel-tabs button { flex: 1 0 auto; border: 0; background: none; padding: 12px 8px; font-family: var(--head); font-size: 14px; font-weight: 500; color: var(--b-muted); border-bottom: 3px solid transparent; cursor: pointer; }
+  .panel-tabs button[aria-selected="true"] { color: var(--b-primary); border-bottom-color: var(--b-primary); }
+  .panel-block { display: none; border: 0; padding: 12px 0 4px; }
+  .panel-block.is-open { display: block; }
+  .panel-block h2 { display: none; }
+  .presets { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: thin; }
+  .preset { flex: 0 0 82px; }
+  .tray { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .brand-name { display: none; }
+  .lbl-long { display: none; }
+  .lbl-short { display: inline; }
+  .season-switch { margin-left: auto; }
+  .season-switch button { padding: 7px 10px; font-size: 13.5px; }
+}

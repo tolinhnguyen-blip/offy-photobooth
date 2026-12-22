@@ -103,7 +103,7 @@ function setSeason(id) {
   applySeasonToDocument(id);
   const s = SEASONS[id];
   $$('.season-switch button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.season === id)));
-  $('#topbar-note').textContent = `${s.greeting} · ${id === 'tet' ? '2027' : '2026'}`;
+  $('#topbar-note').textContent = id === 'tet' ? `${s.greeting} · 2027` : 'Merry Christmas & Happy New Year';
   $('#in-title').placeholder = s.greeting;
   $('#in-sub').placeholder = s.subline;
   savePrefs();
@@ -421,7 +421,7 @@ function addSticker({ kind, ref }) {
   const sk = {
     id: newStickerId(), kind, ref,
     x: f.w * (0.3 + r() * 0.4), y: f.h * (0.25 + r() * 0.5),
-    w: kind === 'otty' ? f.w * 0.32 : f.w * 0.17,
+    w: Math.min(f.w, f.h) * (kind === 'otty' ? 0.45 : 0.28),
     rot: (r() - 0.5) * 0.4,
   };
   state.stickers = [...state.stickers, sk];
@@ -451,7 +451,10 @@ function renderPreview() {
     previewQueued = false;
     const wrap = $('#preview-wrap'), canvas = $('#preview');
     const f = LAYOUTS[state.layout];
-    const k = Math.min(wrap.clientWidth / f.w, wrap.clientHeight / f.h);
+    const cs = getComputedStyle(wrap);
+    const innerW = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const innerH = wrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const k = Math.max(0.05, Math.min(innerW / f.w, innerH / f.h));
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     canvas.style.width = f.w * k + 'px'; canvas.style.height = f.h * k + 'px';
     renderComposite(canvas, state, { ...renderCtx(), scale: k * dpr, uiScale: k, selectedId: state.selectedSticker });
@@ -461,6 +464,12 @@ function renderPreview() {
 function renderAll() {
   if (state.screen === 'studio') renderPreview();
   if (state.screen === 'booth') renderBooth();
+}
+
+function setTab(tab) {
+  $$('.panel-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  $$('.panel-block').forEach((el) => el.classList.toggle('is-open', el.dataset.tab === tab));
+  const p = $('#panel'); if (p) p.scrollTop = 0;
 }
 
 /* ---------------- export ---------------- */
@@ -510,6 +519,8 @@ function wire() {
     if (state.screen === 'booth' && e.key === 'Escape' && shooting) cancelShoot = true;
   });
 
+  $$('.panel-tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
+  setTab('frames');
   $('#in-title').oninput = (e) => { state.title = e.target.value.trim() ? e.target.value : null; renderPreview(); };
   $('#in-sub').oninput = (e) => { state.subline = e.target.value.trim() ? e.target.value : null; renderPreview(); };
   $('#tg-date').onchange = (e) => { state.dateStamp = e.target.checked; savePrefs(); renderPreview(); };

@@ -23,14 +23,14 @@
     <div class="season-switch" role="radiogroup" aria-label="Season">
       <button role="radio" data-season="xmas" aria-checked="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h4l-3 5h12l-3-5h4l-4-6h3z" fill="currentColor"/></svg>
-        Christmas
+        <span class="lbl-long">Christmas &amp; New Year</span><span class="lbl-short">Xmas &amp; New Year</span>
       </button>
       <button role="radio" data-season="tet" aria-checked="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.7" cy="10.2" r="3.6"/><circle cx="15.5" cy="17" r="3.6"/><circle cx="8.5" cy="17" r="3.6"/><circle cx="6.3" cy="10.2" r="3.6"/></g><circle cx="12" cy="12" r="2.4" fill="var(--s-paper)"/></svg>
         Tết
       </button>
     </div>
-    <span class="topbar-note" id="topbar-note">Merry Christmas · 2026</span>
+    <span class="topbar-note" id="topbar-note">Merry Christmas &amp; Happy New Year</span>
     <a class="btn small light square" href="#" data-go="booth">Open the booth</a>
   </header>
 
@@ -95,11 +95,20 @@
           <div class="preview-wrap" id="preview-wrap">
             <canvas id="preview" tabindex="0" aria-label="Photo strip preview. Stickers can be moved with arrow keys when selected."></canvas>
           </div>
-          <p class="fine center">Drag stickers · blue handle scales &amp; rotates · red removes · scroll to resize</p>
+          <p class="fine center hint-desktop">Drag stickers · blue handle scales &amp; rotates · red removes · scroll to resize</p>
+          <p class="fine center hint-mobile">Drag stickers · blue handle resizes &amp; rotates · red removes</p>
         </div>
 
-        <aside class="panel">
-          <div class="panel-block">
+        <aside class="panel" id="panel">
+          <nav class="panel-tabs" role="tablist" aria-label="Design tools">
+            <button role="tab" data-tab="frames" aria-selected="true">Frames</button>
+            <button role="tab" data-tab="stickers" aria-selected="false">Stickers</button>
+            <button role="tab" data-tab="look" aria-selected="false">Look</button>
+            <button role="tab" data-tab="text" aria-selected="false">Text</button>
+            <button role="tab" data-tab="photos" aria-selected="false">Photos</button>
+            <button role="tab" data-tab="save" aria-selected="false">Save</button>
+          </nav>
+          <div class="panel-block" data-tab="frames">
             <h2>Frames</h2>
             <div class="presets" id="presets"></div>
             <h3>Layout</h3>
@@ -108,30 +117,30 @@
             <div class="chips" id="style-chips"></div>
           </div>
 
-          <div class="panel-block">
+          <div class="panel-block" data-tab="photos">
             <h2>Photos</h2>
             <div class="thumbs small" id="studio-thumbs"></div>
           </div>
 
-          <div class="panel-block">
+          <div class="panel-block" data-tab="text">
             <h2>Caption</h2>
             <label class="field"><span>Title</span><input id="in-title" maxlength="40" /></label>
             <label class="field"><span>Line two</span><input id="in-sub" maxlength="48" /></label>
           </div>
 
-          <div class="panel-block">
+          <div class="panel-block" data-tab="look">
             <h2>Look</h2>
             <div class="chips" id="filter-chips"></div>
             <label class="toggle"><input type="checkbox" id="tg-date" /> <span>Date stamp</span></label>
           </div>
 
-          <div class="panel-block">
+          <div class="panel-block" data-tab="stickers">
             <h2>Stickers</h2>
             <div class="tray" id="sticker-tray"></div>
             <button class="btn small ghost" id="btn-clear-stickers">Clear stickers</button>
           </div>
 
-          <div class="panel-block">
+          <div class="panel-block" data-tab="stickers">
             <h2>Otty pack</h2>
             <p class="fine" id="otty-status">Loading…</p>
             <div class="otty-list" id="otty-list"></div>
@@ -142,7 +151,7 @@
             </div>
           </div>
 
-          <div class="panel-block save">
+          <div class="panel-block save" data-tab="save">
             <h2>Save</h2>
             <div class="row wrap">
               <div class="seg seg-sm" id="scale-seg" role="radiogroup" aria-label="Resolution">

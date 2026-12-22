@@ -4,10 +4,10 @@
 export const SEASONS = {
   xmas: {
     id: 'xmas',
-    label: 'Christmas',
-    shortLabel: 'Xmas',
+    label: 'Christmas & New Year',
+    shortLabel: 'Xmas & New Year',
     greeting: 'Merry Christmas',
-    subline: '2026',
+    subline: '& Happy New Year 2027',
     palette: {
       page: '#F3EDE1',
       paper: '#FBF7EE',
