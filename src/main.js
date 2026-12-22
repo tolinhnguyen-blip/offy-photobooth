@@ -103,7 +103,7 @@ function setSeason(id) {
   applySeasonToDocument(id);
   const s = SEASONS[id];
   $$('.season-switch button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.season === id)));
-  $('#topbar-note').textContent = id === 'tet' ? `${s.greeting} · 2027` : 'Merry Christmas & Happy New Year';
+  $('#topbar-note').textContent = `${s.greeting} · ${id === 'tet' ? '2027' : '2026'}`;
   $('#in-title').placeholder = s.greeting;
   $('#in-sub').placeholder = s.subline;
   savePrefs();
