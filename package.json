@@ -1,0 +1,15 @@
+{
+  "name": "offy-photobooth",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:names": "bash scripts/check-leftovers.sh"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

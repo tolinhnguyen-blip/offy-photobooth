@@ -1,0 +1,39 @@
+{
+  "$comment": "Otty mascot pack. Add an entry per image dropped into this folder. 'webp' is tried first, then 'png'; missing files fall back to a drawn placeholder.",
+  "version": 1,
+  "pack": "otty",
+  "items": [
+    {
+      "id": "otty-xmas-star",
+      "label": "Otty · star ornament",
+      "webp": "otty-xmas-star.webp",
+      "png": "otty-xmas-star.png",
+      "seasons": ["xmas"],
+      "tags": ["frame", "sticker"]
+    },
+    {
+      "id": "otty-xmas-gift",
+      "label": "Otty · gift",
+      "webp": "otty-xmas-gift.webp",
+      "png": "otty-xmas-gift.png",
+      "seasons": ["xmas"],
+      "tags": ["frame", "sticker"]
+    },
+    {
+      "id": "otty-thumbs-up",
+      "label": "Otty · thumbs up",
+      "webp": "otty-thumbs-up.webp",
+      "png": "otty-thumbs-up.png",
+      "seasons": ["xmas", "tet"],
+      "tags": ["frame", "sticker"]
+    },
+    {
+      "id": "otty-party",
+      "label": "Otty · party horn",
+      "webp": "otty-party.webp",
+      "png": "otty-party.png",
+      "seasons": ["xmas", "tet"],
+      "tags": ["frame", "sticker"]
+    }
+  ]
+}

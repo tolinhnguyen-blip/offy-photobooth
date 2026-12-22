@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>offy photobooth</title>
+  <meta name="claude:search" content="A seasonal photo booth web app that switches between Christmas and Tết themes. People take photos with a webcam or upload them, then decorate a photo strip with pine trees, apricot and peach blossoms, lanterns and otter mascot stickers. Warm paper backgrounds, photo-strip and polaroid layouts, export to PNG or JPG." />
+  <meta name="description" content="offy photobooth — a seasonal photo booth for Christmas and Tết, with Otty." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Lexend:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Special+Elite&display=swap" />
+  <meta name="theme-color" content="#1F49BF" />
+</head>
+<body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-go="landing" aria-label="offy photobooth home">
+      <img src="assets/brand/offy-logo.png" alt="" width="28" height="28" class="brand-logo" />
+      <span class="brand-name">offy photobooth</span>
+    </a>
+    <div class="season-switch" role="radiogroup" aria-label="Season">
+      <button role="radio" data-season="xmas" aria-checked="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h4l-3 5h12l-3-5h4l-4-6h3z" fill="currentColor"/></svg>
+        Christmas
+      </button>
+      <button role="radio" data-season="tet" aria-checked="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6" r="3.6"/><circle cx="17.7" cy="10.2" r="3.6"/><circle cx="15.5" cy="17" r="3.6"/><circle cx="8.5" cy="17" r="3.6"/><circle cx="6.3" cy="10.2" r="3.6"/></g><circle cx="12" cy="12" r="2.4" fill="var(--s-paper)"/></svg>
+        Tết
+      </button>
+    </div>
+    <span class="topbar-note" id="topbar-note">Merry Christmas · 2026</span>
+    <a class="btn small light square" href="#" data-go="booth">Open the booth</a>
+  </header>
+
+  <main>
+    <!-- 1 · Landing: one screen, just the tree. Tap it to open the booth. -->
+    <section id="screen-landing" class="screen is-active" aria-label="offy photobooth">
+      <div class="tree-stage">
+        <svg class="shape shape-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C50 30 70 50 100 50C70 50 50 70 50 100C50 70 30 50 0 50C30 50 50 30 50 0Z"/></svg>
+        <svg class="shape shape-ast" viewBox="0 0 100 100" aria-hidden="true"><g><rect x="40" y="0" width="20" height="100" rx="4"/><rect x="40" y="0" width="20" height="100" rx="4" transform="rotate(60 50 50)"/><rect x="40" y="0" width="20" height="100" rx="4" transform="rotate(-60 50 50)"/></g></svg>
+        <svg class="shape shape-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke-width="18"/></svg>
+        <canvas id="tree" tabindex="0" role="button" aria-label="Season tree. Tap to open the camera booth."></canvas>
+      </div>
+    </section>
+
+    <!-- 2 · Booth -->
+    <section id="screen-booth" class="screen" aria-label="Camera booth">
+      <div class="booth">
+        <div class="booth-head">
+          <div class="seg seg-sm" id="booth-layouts" role="radiogroup" aria-label="Layout"></div>
+          <span class="muted" id="booth-count">0 of 4 taken</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="guide" id="guide"><span class="guide-label" id="guide-label">frame 1</span></div>
+          <div class="countdown" id="countdown" aria-live="assertive"></div>
+          <div class="flash" id="flash"></div>
+          <div class="cam-msg" id="cam-msg" hidden>
+            <p id="cam-msg-text">Starting camera…</p>
+            <div class="row center">
+              <button class="btn small light" id="btn-retry">Retry</button>
+              <label class="btn small ghost-light">Upload photos<input type="file" id="cam-upload" accept="image/*" multiple hidden /></label>
+            </div>
+          </div>
+          <div class="stage-chips">
+            <span class="chip" id="chip-count">0/4</span>
+            <button class="chip" id="btn-mirror" aria-pressed="true">Mirrored</button>
+            <select class="chip" id="camera-select" aria-label="Camera" hidden></select>
+          </div>
+        </div>
+
+        <div class="thumbs" id="booth-thumbs" aria-label="Photos — drag to swap, tap to retake"></div>
+
+        <div class="booth-controls">
+          <div class="seg seg-sm" id="countdown-seg" role="radiogroup" aria-label="Countdown">
+            <button role="radio" data-countdown="3">3s</button>
+            <button role="radio" data-countdown="5">5s</button>
+            <button role="radio" data-countdown="0">Off</button>
+          </div>
+          <button class="btn primary big" id="btn-shoot">Take four</button>
+          <label class="btn ghost">Upload<input type="file" id="booth-upload" accept="image/*" multiple hidden /></label>
+          <button class="btn dark" id="btn-develop" disabled>Develop →</button>
+        </div>
+        <p class="fine center">Space to shoot · tap a photo to retake it · drag photos to swap</p>
+      </div>
+    </section>
+
+    <!-- 3 · Studio -->
+    <section id="screen-studio" class="screen" aria-label="Design and save">
+      <div class="studio">
+        <div class="preview-col">
+          <div class="preview-wrap" id="preview-wrap">
+            <canvas id="preview" tabindex="0" aria-label="Photo strip preview. Stickers can be moved with arrow keys when selected."></canvas>
+          </div>
+          <p class="fine center">Drag stickers · blue handle scales &amp; rotates · red removes · scroll to resize</p>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-block">
+            <h2>Frames</h2>
+            <div class="presets" id="presets"></div>
+            <h3>Layout</h3>
+            <div class="chips" id="layout-chips"></div>
+            <h3>Style</h3>
+            <div class="chips" id="style-chips"></div>
+          </div>
+
+          <div class="panel-block">
+            <h2>Photos</h2>
+            <div class="thumbs small" id="studio-thumbs"></div>
+          </div>
+
+          <div class="panel-block">
+            <h2>Caption</h2>
+            <label class="field"><span>Title</span><input id="in-title" maxlength="40" /></label>
+            <label class="field"><span>Line two</span><input id="in-sub" maxlength="48" /></label>
+          </div>
+
+          <div class="panel-block">
+            <h2>Look</h2>
+            <div class="chips" id="filter-chips"></div>
+            <label class="toggle"><input type="checkbox" id="tg-date" /> <span>Date stamp</span></label>
+          </div>
+
+          <div class="panel-block">
+            <h2>Stickers</h2>
+            <div class="tray" id="sticker-tray"></div>
+            <button class="btn small ghost" id="btn-clear-stickers">Clear stickers</button>
+          </div>
+
+          <div class="panel-block">
+            <h2>Otty pack</h2>
+            <p class="fine" id="otty-status">Loading…</p>
+            <div class="otty-list" id="otty-list"></div>
+            <label class="field"><span>Mascot on Otty frames</span><select id="sel-mascot"></select></label>
+            <div class="row wrap">
+              <label class="btn small ghost">Load folder…<input type="file" id="otty-folder" webkitdirectory directory multiple hidden /></label>
+              <label class="btn small ghost">Load images…<input type="file" id="otty-files" accept="image/png,image/webp,image/*" multiple hidden /></label>
+            </div>
+          </div>
+
+          <div class="panel-block save">
+            <h2>Save</h2>
+            <div class="row wrap">
+              <div class="seg seg-sm" id="scale-seg" role="radiogroup" aria-label="Resolution">
+                <button role="radio" data-scale="2">2×</button>
+                <button role="radio" data-scale="3">3×</button>
+              </div>
+              <div class="seg seg-sm" id="format-seg" role="radiogroup" aria-label="Format">
+                <button role="radio" data-format="png">PNG</button>
+                <button role="radio" data-format="jpg">JPG</button>
+              </div>
+              <span class="fine" id="export-size"></span>
+            </div>
+            <div class="row wrap">
+              <button class="btn primary" id="btn-download">Download</button>
+              <button class="btn ghost" id="btn-copy">Copy</button>
+              <button class="btn ghost" id="btn-share">Share</button>
+            </div>
+            <div class="row wrap">
+              <button class="btn small ghost" data-go="booth">← Back to booth</button>
+              <button class="btn small ghost" id="btn-reset">Start over</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
